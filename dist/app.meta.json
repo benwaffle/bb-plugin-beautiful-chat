@@ -1,12 +1,12 @@
 {
   "sdkMajor": 0,
-  "sdkVersion": "0.6.120",
+  "sdkVersion": "0.6.207",
   "artifactFormatVersion": 1,
   "pluginId": "beautiful-chat",
   "pluginVersion": "0.1.2",
   "builtWith": {
-    "bbVersion": "0.48.1",
-    "pluginSdkVersion": "0.6.120"
+    "bbVersion": "0.50.1",
+    "pluginSdkVersion": "0.6.207"
   },
   "runtimeSlots": [
     "pluginSdkApp",

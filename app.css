@@ -36,9 +36,7 @@
   border-color: var(--bui-line);
   background-color: var(--bui-surface);
   box-shadow: var(--bui-shadow-soft);
-  transition:
-    border-color 150ms ease,
-    box-shadow 150ms ease;
+  transition: none;
 }
 :root:not([data-bui-off~="prompt"]) [data-app-composer] form[data-promptbox]:focus-within {
   border-color: var(--bui-line-strong);
@@ -51,10 +49,7 @@
   border-radius: var(--bui-radius-control);
   background-color: var(--bui-ink);
   color: var(--background);
-  transition:
-    background-color 200ms var(--bui-ease-out),
-    color 200ms var(--bui-ease-out),
-    transform 160ms var(--bui-ease-out);
+  transition: transform 120ms var(--bui-ease-out);
 }
 :root:not([data-bui-off~="prompt"]) [data-promptbox] [data-promptbox-submit-action]:disabled {
   background-color: var(--bui-line-strong);
@@ -62,6 +57,7 @@
 }
 :root:not([data-bui-off~="prompt"]) [data-promptbox] [data-promptbox-submit-action]:not(:disabled):active {
   transform: scale(0.96);
+  transition-duration: 0ms;
 }
 :root:not([data-bui-off~="prompt"]) [data-promptbox-action-row] button:not([data-promptbox-submit-action]) {
   height: 28px;
@@ -70,12 +66,15 @@
   font-size: 12px;
   font-weight: 500;
   transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    transform 150ms var(--bui-ease-out);
+    background-color 120ms ease,
+    color 120ms ease,
+    transform 120ms var(--bui-ease-out);
 }
 :root:not([data-bui-off~="prompt"]) [data-promptbox-action-row] button:not([data-promptbox-submit-action]):not(:has(> span)) {
   width: 28px;
+}
+:root:not([data-bui-off~="prompt"]) [data-promptbox-action-row] button:not([data-promptbox-submit-action]):is(:hover, :active) {
+  transition-duration: 0ms;
 }
 :root:not([data-bui-off~="prompt"]) [data-promptbox-action-row] button:not([data-promptbox-submit-action]):active {
   transform: scale(0.94);
@@ -223,12 +222,15 @@
   border-radius: var(--bui-radius-chip);
   color: var(--bui-ink-2);
   transition:
-    background-color 150ms ease,
-    color 150ms ease,
-    transform 150ms var(--bui-ease-out);
+    background-color 120ms ease,
+    color 120ms ease,
+    transform 120ms var(--bui-ease-out);
 }
 :root:not([data-bui-off~="code"]) [data-timeline-row-list] [data-markdown-preview] [data-clipboard-ignore] button:active {
   transform: scale(0.94);
+}
+:root:not([data-bui-off~="code"]) [data-timeline-row-list] [data-markdown-preview] [data-clipboard-ignore] button:is(:hover, :active, [aria-pressed="true"]) {
+  transition-duration: 0ms;
 }
 :root:not([data-bui-off~="code"]) [data-timeline-row-list] [data-markdown-preview] [data-clipboard-ignore] button[aria-pressed="true"] {
   background-color: var(--bui-hover);
@@ -258,7 +260,7 @@
   }
 }
 
-/* ── Work rows (workRows): pill headers, guide line, smoother expand ─────────── */
+/* ── Work rows (workRows): pill headers, guide line, instant expand ─────────── */
 :root:not([data-bui-off~="rows"]) [data-timeline-row-list] .group\/timeline-row > button {
   width: fit-content;
   max-width: 100%;
@@ -286,8 +288,7 @@
 }
 :root:not([data-bui-off~="rows"]) [data-timeline-row-list] .group\/timeline-row > .grid,
 :root:not([data-bui-off~="rows"]) [data-timeline-row-list] .group\/timeline-row > .grid > .overflow-hidden > div {
-  transition-duration: 300ms;
-  transition-timing-function: var(--bui-ease-out);
+  transition-duration: 0ms;
 }
 /* Keyboard focus: BB's 3px near-white outline reads as a selection box; show the
    pill's hover fill with a firmer hairline instead, still clearly visible. */
@@ -578,7 +579,7 @@
   border-radius: var(--bui-radius-card);
   background-color: var(--bui-surface);
   box-shadow: 0 0 0 1px var(--bui-line), var(--bui-shadow-soft);
-  animation: bui-fade-up 380ms var(--bui-ease-out) both;
+  animation: bui-fade-up 160ms var(--bui-ease-out) both;
 }
 :root:not([data-bui-off~="approval"]) section[data-testid$="-banner"] > div:first-child {
   border-color: var(--bui-line);
@@ -593,9 +594,12 @@
   border-radius: 999px;
   font-size: 13px;
   transition:
-    background-color 150ms ease,
-    opacity 150ms ease,
-    transform 150ms var(--bui-ease-out);
+    background-color 120ms ease,
+    opacity 120ms ease,
+    transform 120ms var(--bui-ease-out);
+}
+:root:not([data-bui-off~="approval"]) section[data-testid$="-banner"] button.inline-flex.whitespace-nowrap:is(:hover, :active) {
+  transition-duration: 0ms;
 }
 :root:not([data-bui-off~="approval"]) section[data-testid$="-banner"] button.inline-flex.whitespace-nowrap:not(:disabled):active {
   transform: scale(0.96);
@@ -604,7 +608,7 @@
   border-radius: var(--bui-radius-control);
   padding-block: 5px;
   color: var(--bui-ink-2);
-  transition: background-color 100ms ease, color 200ms ease;
+  transition: none;
 }
 :root:not([data-bui-off~="approval"]) section[data-testid="user-question-banner"] fieldset button.w-full.items-start.bg-surface-selected {
   background-color: var(--bui-hover);
@@ -613,7 +617,7 @@
 :root:not([data-bui-off~="approval"]) section[data-testid="user-question-banner"] fieldset button.w-full.items-start > span.size-4 {
   border-color: transparent;
   box-shadow: inset 0 0 0 1.5px var(--bui-line-strong);
-  transition: background-color 200ms ease, box-shadow 200ms ease;
+  transition: none;
 }
 :root:not([data-bui-off~="approval"]) section[data-testid="user-question-banner"] fieldset button.w-full.items-start > span.size-4.bg-primary {
   box-shadow: none;
@@ -636,9 +640,7 @@
     0 0 0 1px var(--bui-line),
     0 8px 24px -6px color-mix(in oklch, black 35%, transparent),
     0 2px 6px color-mix(in oklch, black 12%, transparent);
-  transform-origin: var(--radix-popover-content-transform-origin);
-  animation-duration: 180ms;
-  animation-timing-function: var(--bui-ease-out);
+  animation: none;
 }
 :root:not([data-bui-off~="selection"]) [data-radix-popper-content-wrapper] > [role="dialog"].pointer-events-auto.w-auto.bg-popover button {
   height: 28px;
@@ -647,11 +649,12 @@
   border-radius: 999px;
   font-size: 12px;
   transition:
-    background-color 150ms ease,
-    transform 150ms var(--bui-ease-out);
+    background-color 120ms ease,
+    transform 120ms var(--bui-ease-out);
 }
 :root:not([data-bui-off~="selection"]) [data-radix-popper-content-wrapper] > [role="dialog"].pointer-events-auto.w-auto.bg-popover button:hover {
   background-color: var(--bui-hover);
+  transition-duration: 0ms;
 }
 :root:not([data-bui-off~="selection"]) [data-radix-popper-content-wrapper] > [role="dialog"].pointer-events-auto.w-auto.bg-popover button:active {
   transform: scale(0.96);
@@ -909,15 +912,18 @@ ul)>li+li:before {
   white-space: nowrap;
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(var(--x, 0), var(--y, 0), 0) scale(0.96);
+  transform: translate3d(var(--x, 0), var(--y, 0), 0);
   transition:
-    opacity 120ms ease,
-    transform 180ms var(--bui-ease-out),
-    width 180ms var(--bui-ease-out);
+    opacity 80ms ease,
+    transform 120ms var(--bui-ease-out),
+    width 120ms var(--bui-ease-out);
 }
 .bui-spatial-tip[data-open] {
   opacity: 1;
-  transform: translate3d(var(--x, 0), var(--y, 0), 0);
+  transition:
+    opacity 0ms,
+    transform 120ms var(--bui-ease-out),
+    width 120ms var(--bui-ease-out);
 }
 .bui-spatial-tip[data-snap] {
   transition: none;
@@ -950,9 +956,10 @@ ul)>li+li:before {
   section[data-testid="user-question-banner"] {
     animation-name: bui-fade-in;
   }
-  .bui-spatial-tip,
+  .bui-spatial-tip {
+    transition: opacity 80ms ease;
+  }
   .bui-spatial-tip[data-open] {
-    transform: translate3d(var(--x, 0), var(--y, 0), 0);
-    transition: opacity 120ms ease;
+    transition: none;
   }
 }
